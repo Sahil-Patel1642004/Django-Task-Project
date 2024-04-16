@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Proposal Form</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap">
+  <script type="text/javascript">
+    function redirectToForm() {
+      const timestamp = new Date().getTime();
+      const userType = document.querySelector('input[name="UserType"]:checked');
+  
+      if (userType) {
+          if (userType.value === 'investor') {
+              window.location.href = '/investor_form/?timestamp=' + timestamp;
+          } else if (userType.value === 'business_partner') {
+              window.location.href = '/demo_business_partner_form/?timestamp=' + timestamp;
+          }
+      }
+  }
+  </script>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Form Styles */
+    .container {
+      position: relative;
+      max-width: 500px;
+      width: 100%;
+      background: rgb(130, 106, 251);
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .container header {
+      font-size: 1.5rem;
+      color: #333;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .form {
+      margin-top: 30px;
+    }
+
+    .input-box {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .input-box label {
+      color: #333;
+    }
+
+    .input-box input,
+    .select-box select {
+      position: relative;
+      height: 50px;
+      width: 100%;
+      outline: none;
+      font-size: 1rem;
+      color: #707070;
+      margin-top: 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 0 15px;
+    }
+
+    .input-box input:focus {
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .column {
+      display: flex;
+      column-gap: 15px;
+    }
+
+    .gender-box {
+      margin-top: 20px;
+    }
+
+    .gender-box h3 {
+      color: #333;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .gender,
+    .gender-option {
+      display: flex;
+      align-items: center;
+      column-gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .gender {
+      column-gap: 5px;
+    }
+
+    .gender input,
+    .gender label {
+      cursor: pointer;
+    }
+
+    .gender label {
+      color: #2e2020;
+    }
+
+    .select-box {
+      width: 100%;
+      background: rgb(245, 245, 247)
+    }
+
+    .select-box select {
+      height: 70%;
+    width: 99%;
+    outline: none;
+    border: none;
+    color: #707070;
+    font-size: 1rem;
+    }
+
+    .form button {
+      height: 55px;
+      width: 100%;
+      color: #1c1a1a;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-top: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgb(226, 223, 238);
+    }
+
+    .form button:hover {
+      background: rgb(88, 56, 250);
+    }
+    .radio-btn{
+      margin-left: 100px;
+    }
+    /* Responsive Styles */
+    @media screen and (max-width: 500px) {
+      .form .column {
+        flex-wrap: wrap;
+      }
+
+      .gender-option,
+      .gender {
+        row-gap: 15px;
+      }
+    }
+  </style>
+</head>
+{% comment %} onclick="window.location. {% endcomment %}
+<body>
+  <section class="container">
+    <div class="radio-btn">
+      <input type="radio" name="UserType" id="investorId" onclick="redirectToInvestorForm()";>
+      <label for="Investor">Investor</label>
+
+      <input type="radio" name="UserType" id="Busi_partnerId" onclick="redirectToBusinessPartnerForm()">
+      <label for="BusinessPartner">Business Partner</label>
+    </div>
+
+    <header>Investor Form</header>
+
+    <form action="#" class="form">
+      <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter full name" required />
+      </div>
+
+      <div class="input-box">
+        <label>Email Address</label>
+        <input type="text" placeholder="Enter email address" required />
+      </div>
+
+      <div class="column">
+        <div class="input-box">
+          <label>Phone Number</label>
+          <input type="number" placeholder="Enter phone number" required />
+        </div>
+      </div>
+
+      <div class="gender-box">
+        <h3>Gender</h3>
+        <div class="gender-option">
+          <div class="gender">
+            <input type="radio" id="check-male" name="gender" checked />
+            <label for="check-male">Male</label>
+          </div>
+          <div class="gender">
+            <input type="radio" id="check-female" name="gender" />
+            <label for="check-female">Female</label>
+          </div>
+          <div class="gender">
+            <input type="radio" id="check-other" name="gender" />
+            <label for="check-other">Prefer not to say</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-box address">
+        <label>Type of Business Investment</label>
+        <div class="column">
+          <div class="select-box">
+            <select>
+              <option hidden>Select Business</option>
+              <option>Construction & Engineering industry</option>
+              <option>Transport Industry</option>
+              <option>Education & Coaching</option>
+              <option>Real Estate Industry</option>
+            </select>
+          </div>
+          <input type="text" placeholder="Enter your city" required />
+        </div>
+        <div class="column">
+          <div class="amount">
+            <label for="amount" width="100">Enter Amount</label>
+            <input type="number" placeholder="Enter minimum value for investment" required />
+            <input type="number" placeholder="Enter maximum value for investment" required />
+          </div>
+        </div>
+        <button>Add Proposal</button>
+      </div>
+    </form>
+  </section>
+</body>
+
+</html>
