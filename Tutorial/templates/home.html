@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+    
+<h1> hello {{name}}</h1>
+
+<div class="container">
+    <form>
+        <div class="mb-3 row">
+            <label
+                for="inputName"
+                class="col-4 col-form-label"
+                >first No</label
+            >
+            <div
+                class="col-8"
+            >
+                <input
+                    type="text"
+                    class="form-control"
+                    name="inputName"
+                    id="inputName"
+                    placeholder="number"
+                />
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label
+                for="inputName"
+                class="col-4 col-form-label"
+                >second No</label
+            >
+            <div
+                class="col-8"
+            >
+                <input
+                    type="text"
+                    class="form-control"
+                    name="inputName"
+                    id="inputName"
+                    placeholder="number2"
+                />
+            </div>
+        </div>
+       
+        <div class="mb-3 row">
+            <div class="offset-sm-4 col-sm-8">
+                <button type="submit" class="btn btn-primary">
+                    submit
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
