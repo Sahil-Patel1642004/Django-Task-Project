@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Business Partner Registration</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            {% comment %} background: rgb(130, 106, 251); {% endcomment %}
+        }
+
+        .container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+            background: rgb(130, 106, 251);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container header {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .container .form {
+            margin-top: 30px;
+        }
+
+        .form .input-box {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .input-box label {
+            color: #333;
+        }
+
+        .form :where(.input-box input, .select-box) {
+            position: relative;
+            height: 50px;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+            color: #707070;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0 15px;
+        }
+
+        .input-box input:focus {
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .form .column {
+            display: flex;
+            column-gap: 15px;
+        }
+
+        .form .gender-box {
+            margin-top: 20px;
+        }
+
+        .gender-box h3 {
+            color: #333;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .form :where(.gender-option, .gender) {
+            display: flex;
+            align-items: center;
+            column-gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .form .gender {
+            column-gap: 5px;
+        }
+
+        .gender input {
+            accent-color: rgb(20, 19, 21);
+        }
+
+        .form :where(.gender input, .gender label) {
+            cursor: pointer;
+        }
+
+        .gender label {
+            color: #2e2020;
+        }
+
+        .address :where(input, .select-box) {
+            margin-top: 15px;
+        }
+
+        .select-box {
+            width: 100%;
+            background: rgb(245, 245, 247);
+        }
+
+        .select-box select {
+            height: 45px;
+            width: 100%;
+            outline: none;
+            border: none;
+            color: #707070;
+            font-size: 1rem;
+            overflow: hidden;
+        }
+
+        .form button {
+            height: 55px;
+            width: 100%;
+            color: #1c1a1a;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-top: 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgb(226, 223, 238);
+        }
+
+        .radio-btn {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .radio-btn input {
+            margin-right: 5px;
+        }
+
+        .radio-btn label {
+            color: #333;
+        }
+
+        .form button:hover {
+            background: rgb(88, 56, 250);
+        }
+
+        @media screen and (max-width: 500px) {
+            .form .column {
+                flex-wrap: wrap;
+            }
+
+            .form :where(.gender-option, .gender) {
+                row-gap: 15px;
+            }
+        }
+    </style>
+     {% comment %} <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('.form');
+            form.addEventListener('submit', function (event) {
+                event.preventDefault(); // Prevent the form from submitting by default
+    
+                // Validate Full Name
+                /*const fullNameInput = document.querySelector('input[name="fullName"]');
+                if (fullNameInput.value.trim() === '') {
+                    alert('Please enter your full name');
+                    return;
+                }*/
+    
+                // Validate Business Name
+                const businessNameInput = document.querySelector('input[name="businessName"]');
+                if (businessNameInput.value.trim() === '') {
+                    alert('Please enter the business name you want to partner with');
+                    return;
+                }
+    
+                // Validate Business Type
+                const businessTypeSelect = document.querySelector('.select-box');
+                if (businessTypeSelect.value === 'Select Business') {
+                    alert('Please select a business type');
+                    return;
+                }
+    
+                // Validate Email Address
+                const emailInput = document.querySelector('input[name="email"]');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+    
+                // Validate Phone Number
+                const phoneNumberInput = document.querySelector('input[name="phoneNumber"]');
+                if (phoneNumberInput.value.trim() === '') {
+                    alert('Please enter your phone number');
+                    return;
+                }
+    
+                // Additional validation can be added for other fields
+    
+                // If all validations pass, you can submit the form
+                alert('Form submitted successfully!');
+                form.reset(); // Reset the form after successful submission
+            });
+        });
+    </script>  {% endcomment %}
+</head>
+
+<body>
+    <section class="container">
+        
+
+        <header>Business Partner Registration</header>
+        <form action="{% url "savebusinesspartner" %}" method="post" class="form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" name="f_name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="column">
+                <div class="input-box">
+                    <label>Business Name</label>
+                    <input  name="b_name" type="text" placeholder="Enter the business name you want to partner with" required />
+                </div>
+
+                <div class="input-box">
+                    <label>Business Type</label>
+                    <select class="select-box" name="b_type">
+                        <option hidden>Select Business</option>
+                        <option>Construction & Engineering Industry</option>
+                        <option>Transport Industry</option>
+                        <option>Education & Coaching</option>
+                        <option>Real Estate Industry</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <input name="b_email" type="text" placeholder="Enter your email address" required />
+            </div>
+
+            <div class="column">
+                <div class="input-box">
+                    <label>Phone Number</label>
+                    <input name="b_phone" type="number" placeholder="Enter your phone number" required />
+                </div>
+            </div>
+
+            <div class="gender-box">
+                <h3>Gender</h3>
+                <div class="gender-option">
+                    <div class="gender" name="gender">
+                        <input type="radio" id="check-male" name="gender" checked />
+                        <label for="check-male">Male</label>
+                    </div>
+                    <div class="gender">
+                        <input type="radio" id="check-female" name="gender" />
+                        <label for="check-female">Female</label>
+                    </div>
+                    <div class="gender">
+                        <input type="radio" id="check-other" name="gender" />
+                        <label for="check-other">Prefer not to say</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-box address">
+                
+                <div class="column">
+                   
+                       
+                    <input  name="b_city" type="text" placeholder="Enter your city" required />
+                </div>
+
+                <div class="column">
+                    <div class="amount">
+                        <label for="amount" style="margin-top: 12px;">Enter Partnership Amount</label>
+                        <input name="partnership" type="number" placeholder="Enter the  value for partnership" required />
+                        
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label>Image</label>
+                    <input type="file" name="image">
+                </div>
+
+                <button type="submit">Add Purpose</button>
+            </div>
+        </form>
+    </section>
+</body>
+
+</html>

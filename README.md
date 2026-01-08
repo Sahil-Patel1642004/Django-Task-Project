@@ -29,7 +29,7 @@ MyProject is a Django-based e-commerce web application that allows users to brow
 
 1. **Clone the Repository**:
    ```
-   git clone https://github.com/yourusername/MyProject.git
+   git remote add origin https://github.com/Sahil-Patel1642004/Django-Task-Project.git
    cd MyProject
    ```
 

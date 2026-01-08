@@ -1,0 +1,126 @@
+{% load static %}
+{% include "header.html" %}
+    <!-- heading close -->
+
+    <!-- main -->
+    <main>
+        <div class="theor">
+            <h1>Welcome To Business Partner</h1>
+        </div>
+        <div class="swiper mySwiper ">
+            <div class="swiper-wrapper">
+                {% for partner in business_partner_data%}
+                <div class="swiper-slide">
+                    {% if partner.image %}
+                    <div class="profile_pic">
+                        <img src="{{partner.image.url}}" alt="img not Found" id="">
+                    </div>
+                    {% else %}
+                    <div class="profile_pic">
+                        <img src="{%static '/static/images/sp logo.png' %}" alt="img not Found" id="">
+                    </div>
+                    {% endif %}
+
+                    <div class="summary">
+                        <h3>Name:{{partner.f_name}}l</h3>
+                        <p>Business Name:{{partner.b_type}}</p>
+                        <p>Location:{{partner.b_city}}</p>
+                        <p>E-mail:{{partner.b_email}}</p>
+                        <p>Partnership {{partner.partnership}}</p>
+                        <input type="submit" name="submit" onclick="redirectToForm('sendmail')" value="ADD TO PITCH">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="rdbtn">
+            <label>
+                <input type="radio" name="investor" onclick="redirectToForm('investor')" value="investor"> Investor
+            </label>
+        
+            <label>
+                <input type="radio" name="businesspartner" onclick="redirectToForm('businesspartner')" value="businessPartner"> Business Partner
+            </label>
+        </div>
+    </main>
+
+    <!-- Second main -->
+ 
+    <main>
+        <div class="theor">
+            <h1>Welcome To Investor</h1>
+        </div>
+        <div class="swiper mySwiper ">
+            <div class="swiper-wrapper">
+                {% for inverstor in investor_data%}
+                <div class="swiper-slide">
+                    <div class="profile_pic">
+                        <img src="{%static '/static/images/sp logo.png' %}" alt="img not Found" id="">
+                    </div>
+                    <div class="summary">
+                        <h3>name: {{inverstor.i_name}}</h3>
+                        <p>E-mail: {{inverstor.i_email}}</p> 
+                        <p>Location:{{inverstor.i_city}}</p>
+                        <p>Minimum Investment:<br>{{inverstor.minimum_invest}}</p>
+                        <p>Maximum Investment:{{inverstor.maximum_invest}}</p>
+                        <input type="submit" name="submit" onclick="redirectToForm('sendmail')" value="ADD TO PITCH">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="rdbtn">
+            <label>
+                <input type="radio" name="investor" onclick="redirectToForm('investor')" value="investor"> Investor
+            </label>
+        
+            <label>
+                <input type="radio" name="businesspartner" onclick="redirectToForm('businesspartner')" value="businessPartner"> Business Partner
+            </label>
+        </div>
+    </main>
+
+    {% comment %} <div class="chart">
+        <img src="{%static 'static\images\Screenshot 2024-03-17 104337.png' %}" alt="img not Found" id="">
+    </div> {% endcomment %}
+
+{% include "chart.html" %}
+    <!-- footer -->
+{% include "footer.html" %}
+    <!-- footer close -->
+    <script src="{%static '\static\js\swiper_internat.js' %}"></script>
+    <script>
+
+function getParameterByName(name, url) {
+                if (!url) url = window.location.href;
+                name = name.replace(/[\[\]]/g, "\\$&");
+                var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                    results = regex.exec(url);
+                if (!results) return null;
+                if (!results[2]) return '';
+                return decodeURIComponent(results[2].replace(/\+/g, " "));
+            }
+
+            // Set values on the page
+            {% comment %} document.getElementById('profilePic').src = getParameterByName('profilePic');
+            profilePic.getParameterByName.src = "#profilePic";
+            profilePic.style.width = "30px";
+            profilePic.style.height = "30px"; {% endcomment %}
+            {% comment %} document.getElementById('name').innerText = getParameterByName('name');
+            document.getElementById('email').innerText = getParameterByName('email');
+            document.getElementById('businessName').innerText = getParameterByName('businessName');
+            document.getElementById('address').innerText = getParameterByName('address'); {% endcomment %}
+
+            function redirectToForm(page) {
+                window.location.href = page;
+            }
+
+            
+    </script>
+
